@@ -1,0 +1,26 @@
+﻿using System;
+
+namespace OpenTK.Platform.Windows
+{
+	// Token: 0x02000097 RID: 151
+	internal struct RawKeyboard
+	{
+		// Token: 0x040003AF RID: 943
+		internal short MakeCode;
+
+		// Token: 0x040003B0 RID: 944
+		internal RawInputKeyboardDataFlags Flags;
+
+		// Token: 0x040003B1 RID: 945
+		private ushort Reserved;
+
+		// Token: 0x040003B2 RID: 946
+		internal VirtualKeys VKey;
+
+		// Token: 0x040003B3 RID: 947
+		internal int Message;
+
+		// Token: 0x040003B4 RID: 948
+		internal int ExtraInformation;
+	}
+}

@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{66773DB8-4FE1-4E03-A1B0-7D658FB5A84B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>LiteNetLib</RootNamespace>
+    <AssemblyName>LiteNetLib</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BaseChannel.cs" />
+    <Compile Include="ConnectionRequest.cs" />
+    <Compile Include="ConnectionRequestResult.cs" />
+    <Compile Include="ConnectionState.cs" />
+    <Compile Include="ConnectRequestResult.cs" />
+    <Compile Include="DeliveryMethod.cs" />
+    <Compile Include="DisconnectInfo.cs" />
+    <Compile Include="DisconnectReason.cs" />
+    <Compile Include="DisconnectResult.cs" />
+    <Compile Include="EventBasedNatPunchListener.cs" />
+    <Compile Include="EventBasedNetListener.cs" />
+    <Compile Include="IDeliveryEventListener.cs" />
+    <Compile Include="INatPunchListener.cs" />
+    <Compile Include="INetEventListener.cs" />
+    <Compile Include="INetLogger.cs" />
+    <Compile Include="INtpEventListener.cs" />
+    <Compile Include="InvalidPacketException.cs" />
+    <Compile Include="IPv6Mode.cs" />
+    <Compile Include="Layers\Crc32cLayer.cs" />
+    <Compile Include="Layers\PacketLayerBase.cs" />
+    <Compile Include="Layers\XorEncryptLayer.cs" />
+    <Compile Include="LocalAddrType.cs" />
+    <Compile Include="NatAddressType.cs" />
+    <Compile Include="NatPunchModule.cs" />
+    <Compile Include="NetConnectAcceptPacket.cs" />
+    <Compile Include="NetConnectRequestPacket.cs" />
+    <Compile Include="NetConstants.cs" />
+    <Compile Include="NetDebug.cs" />
+    <Compile Include="NetEvent.cs" />
+    <Compile Include="NetLogLevel.cs" />
+    <Compile Include="NetManager.cs" />
+    <Compile Include="NetPacket.cs" />
+    <Compile Include="NetPacketPool.cs" />
+    <Compile Include="NetPacketReader.cs" />
+    <Compile Include="NetPeer.cs" />
+    <Compile Include="NetSocket.cs" />
+    <Compile Include="NetStatistics.cs" />
+    <Compile Include="NetUtils.cs" />
+    <Compile Include="PacketProperty.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReliableChannel.cs" />
+    <Compile Include="SequencedChannel.cs" />
+    <Compile Include="ShutdownResult.cs" />
+    <Compile Include="TooBigPacketException.cs" />
+    <Compile Include="UnconnectedMessageType.cs" />
+    <Compile Include="Utils\CRC32C.cs" />
+    <Compile Include="Utils\FastBitConverter.cs" />
+    <Compile Include="Utils\INetSerializable.cs" />
+    <Compile Include="Utils\InvalidTypeException.cs" />
+    <Compile Include="Utils\NetDataReader.cs" />
+    <Compile Include="Utils\NetDataWriter.cs" />
+    <Compile Include="Utils\NetPacketProcessor.cs" />
+    <Compile Include="Utils\NetSerializer.cs" />
+    <Compile Include="Utils\NtpLeapIndicator.cs" />
+    <Compile Include="Utils\NtpMode.cs" />
+    <Compile Include="Utils\NtpPacket.cs" />
+    <Compile Include="Utils\NtpRequest.cs" />
+    <Compile Include="Utils\ParseException.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

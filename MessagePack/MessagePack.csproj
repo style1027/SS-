@@ -1,0 +1,364 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4EFAA344-CE78-4BD2-B120-6037B4979A20}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>MessagePack</RootNamespace>
+    <AssemblyName>MessagePack</AssemblyName>
+    <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
+    <TargetFrameworkIdentifier>.NETStandard</TargetFrameworkIdentifier>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MessagePack.Annotations">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\MessagePack.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.NET.StringTools">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\Microsoft.NET.StringTools.dll</HintPath>
+    </Reference>
+    <Reference Include="netstandard" />
+    <Reference Include="System.Buffers">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\System.Collections.Immutable.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Emit" />
+    <Reference Include="System.Reflection.Emit.ILGeneration" />
+    <Reference Include="System.Reflection.Emit.Lightweight" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <HintPath>..\..\..\Downloads\[服务端]SCNETx25-01-17c3\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BufferWriter.cs" />
+    <Compile Include="ExtensionHeader.cs" />
+    <Compile Include="ExtensionResult.cs" />
+    <Compile Include="FormatterNotRegisteredException.cs" />
+    <Compile Include="FormatterResolverExtensions.cs" />
+    <Compile Include="Formatters\ArrayFormatter.cs" />
+    <Compile Include="Formatters\ArraySegmentFormatter.cs" />
+    <Compile Include="Formatters\BigIntegerFormatter.cs" />
+    <Compile Include="Formatters\BitArrayFormatter.cs" />
+    <Compile Include="Formatters\BooleanArrayFormatter.cs" />
+    <Compile Include="Formatters\BooleanFormatter.cs" />
+    <Compile Include="Formatters\ByteArrayFormatter.cs" />
+    <Compile Include="Formatters\ByteArraySegmentFormatter.cs" />
+    <Compile Include="Formatters\ByteFormatter.cs" />
+    <Compile Include="Formatters\ByteMemoryFormatter.cs" />
+    <Compile Include="Formatters\ByteReadOnlyMemoryFormatter.cs" />
+    <Compile Include="Formatters\ByteReadOnlySequenceFormatter.cs" />
+    <Compile Include="Formatters\CharArrayFormatter.cs" />
+    <Compile Include="Formatters\CharFormatter.cs" />
+    <Compile Include="Formatters\CollectionFormatterBase.2.cs" />
+    <Compile Include="Formatters\CollectionFormatterBase.3.cs" />
+    <Compile Include="Formatters\CollectionFormatterBase.cs" />
+    <Compile Include="Formatters\CollectionHelpers.cs" />
+    <Compile Include="Formatters\ComplexFormatter.cs" />
+    <Compile Include="Formatters\ConcurrentBagFormatter.cs" />
+    <Compile Include="Formatters\ConcurrentDictionaryFormatter.cs" />
+    <Compile Include="Formatters\ConcurrentQueueFormatter.cs" />
+    <Compile Include="Formatters\ConcurrentStackFormatter.cs" />
+    <Compile Include="Formatters\DateTimeArrayFormatter.cs" />
+    <Compile Include="Formatters\DateTimeFormatter.cs" />
+    <Compile Include="Formatters\DateTimeOffsetFormatter.cs" />
+    <Compile Include="Formatters\DecimalFormatter.cs" />
+    <Compile Include="Formatters\DictionaryFormatter.cs" />
+    <Compile Include="Formatters\DictionaryFormatterBase.2.cs" />
+    <Compile Include="Formatters\DictionaryFormatterBase.3.cs" />
+    <Compile Include="Formatters\DictionaryFormatterBase.cs" />
+    <Compile Include="Formatters\DoubleArrayFormatter.cs" />
+    <Compile Include="Formatters\DoubleFormatter.cs" />
+    <Compile Include="Formatters\DynamicObjectTypeFallbackFormatter.cs" />
+    <Compile Include="Formatters\EnumAsStringFormatter.cs" />
+    <Compile Include="Formatters\ExpandoObjectFormatter.cs" />
+    <Compile Include="Formatters\ForceByteBlockFormatter.cs" />
+    <Compile Include="Formatters\ForceInt16BlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceInt16BlockFormatter.cs" />
+    <Compile Include="Formatters\ForceInt32BlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceInt32BlockFormatter.cs" />
+    <Compile Include="Formatters\ForceInt64BlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceInt64BlockFormatter.cs" />
+    <Compile Include="Formatters\ForceSByteBlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceSByteBlockFormatter.cs" />
+    <Compile Include="Formatters\ForceTypelessFormatter.cs" />
+    <Compile Include="Formatters\ForceUInt16BlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceUInt16BlockFormatter.cs" />
+    <Compile Include="Formatters\ForceUInt32BlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceUInt32BlockFormatter.cs" />
+    <Compile Include="Formatters\ForceUInt64BlockArrayFormatter.cs" />
+    <Compile Include="Formatters\ForceUInt64BlockFormatter.cs" />
+    <Compile Include="Formatters\FourDimensionalArrayFormatter.cs" />
+    <Compile Include="Formatters\GenericCollectionFormatter.cs" />
+    <Compile Include="Formatters\GenericDictionaryFormatter.cs" />
+    <Compile Include="Formatters\GenericEnumerableFormatter.cs" />
+    <Compile Include="Formatters\GenericEnumFormatter.cs" />
+    <Compile Include="Formatters\GenericReadOnlyDictionaryFormatter.cs" />
+    <Compile Include="Formatters\Grouping.cs" />
+    <Compile Include="Formatters\GuidFormatter.cs" />
+    <Compile Include="Formatters\HashSetFormatter.cs" />
+    <Compile Include="Formatters\IgnoreFormatter.cs" />
+    <Compile Include="Formatters\IMessagePackFormatter.2.cs" />
+    <Compile Include="Formatters\IMessagePackFormatter.cs" />
+    <Compile Include="Formatters\Int16ArrayFormatter.cs" />
+    <Compile Include="Formatters\Int16Formatter.cs" />
+    <Compile Include="Formatters\Int32ArrayFormatter.cs" />
+    <Compile Include="Formatters\Int32Formatter.cs" />
+    <Compile Include="Formatters\Int64ArrayFormatter.cs" />
+    <Compile Include="Formatters\Int64Formatter.cs" />
+    <Compile Include="Formatters\InterfaceCollectionFormatter.cs" />
+    <Compile Include="Formatters\InterfaceCollectionFormatter2.cs" />
+    <Compile Include="Formatters\InterfaceDictionaryFormatter.cs" />
+    <Compile Include="Formatters\InterfaceEnumerableFormatter.cs" />
+    <Compile Include="Formatters\InterfaceGroupingFormatter.cs" />
+    <Compile Include="Formatters\InterfaceListFormatter.cs" />
+    <Compile Include="Formatters\InterfaceListFormatter2.cs" />
+    <Compile Include="Formatters\InterfaceLookupFormatter.cs" />
+    <Compile Include="Formatters\InterfaceReadOnlyCollectionFormatter.cs" />
+    <Compile Include="Formatters\InterfaceReadOnlyDictionaryFormatter.cs" />
+    <Compile Include="Formatters\InterfaceReadOnlyListFormatter.cs" />
+    <Compile Include="Formatters\InterfaceSetFormatter.cs" />
+    <Compile Include="Formatters\KeyValuePairFormatter.cs" />
+    <Compile Include="Formatters\LazyFormatter.cs" />
+    <Compile Include="Formatters\LinkedListFormatter.cs" />
+    <Compile Include="Formatters\ListFormatter.cs" />
+    <Compile Include="Formatters\Lookup.cs" />
+    <Compile Include="Formatters\MemoryFormatter.cs" />
+    <Compile Include="Formatters\NativeDateTimeArrayFormatter.cs" />
+    <Compile Include="Formatters\NativeDateTimeFormatter.cs" />
+    <Compile Include="Formatters\NativeDecimalFormatter.cs" />
+    <Compile Include="Formatters\NativeGuidFormatter.cs" />
+    <Compile Include="Formatters\NilFormatter.cs" />
+    <Compile Include="Formatters\NonGenericDictionaryFormatter.cs" />
+    <Compile Include="Formatters\NonGenericInterfaceCollectionFormatter.cs" />
+    <Compile Include="Formatters\NonGenericInterfaceDictionaryFormatter.cs" />
+    <Compile Include="Formatters\NonGenericInterfaceEnumerableFormatter.cs" />
+    <Compile Include="Formatters\NonGenericInterfaceListFormatter.cs" />
+    <Compile Include="Formatters\NonGenericListFormatter.cs" />
+    <Compile Include="Formatters\NullableBooleanFormatter.cs" />
+    <Compile Include="Formatters\NullableByteFormatter.cs" />
+    <Compile Include="Formatters\NullableCharFormatter.cs" />
+    <Compile Include="Formatters\NullableDateTimeFormatter.cs" />
+    <Compile Include="Formatters\NullableDoubleFormatter.cs" />
+    <Compile Include="Formatters\NullableForceByteBlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceInt16BlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceInt32BlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceInt64BlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceSByteBlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceUInt16BlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceUInt32BlockFormatter.cs" />
+    <Compile Include="Formatters\NullableForceUInt64BlockFormatter.cs" />
+    <Compile Include="Formatters\NullableFormatter.cs" />
+    <Compile Include="Formatters\NullableInt16Formatter.cs" />
+    <Compile Include="Formatters\NullableInt32Formatter.cs" />
+    <Compile Include="Formatters\NullableInt64Formatter.cs" />
+    <Compile Include="Formatters\NullableNilFormatter.cs" />
+    <Compile Include="Formatters\NullableSByteFormatter.cs" />
+    <Compile Include="Formatters\NullableSingleFormatter.cs" />
+    <Compile Include="Formatters\NullableStringArrayFormatter.cs" />
+    <Compile Include="Formatters\NullableStringFormatter.cs" />
+    <Compile Include="Formatters\NullableUInt16Formatter.cs" />
+    <Compile Include="Formatters\NullableUInt32Formatter.cs" />
+    <Compile Include="Formatters\NullableUInt64Formatter.cs" />
+    <Compile Include="Formatters\ObservableCollectionFormatter.cs" />
+    <Compile Include="Formatters\PrimitiveObjectFormatter.cs" />
+    <Compile Include="Formatters\QueueFormatter.cs" />
+    <Compile Include="Formatters\ReadOnlyCollectionFormatter.cs" />
+    <Compile Include="Formatters\ReadOnlyDictionaryFormatter.cs" />
+    <Compile Include="Formatters\ReadOnlyMemoryFormatter.cs" />
+    <Compile Include="Formatters\ReadOnlyObservableCollectionFormatter.cs" />
+    <Compile Include="Formatters\ReadOnlySequenceFormatter.cs" />
+    <Compile Include="Formatters\SByteArrayFormatter.cs" />
+    <Compile Include="Formatters\SByteFormatter.cs" />
+    <Compile Include="Formatters\SingleArrayFormatter.cs" />
+    <Compile Include="Formatters\SingleFormatter.cs" />
+    <Compile Include="Formatters\SortedDictionaryFormatter.cs" />
+    <Compile Include="Formatters\SortedListFormatter.cs" />
+    <Compile Include="Formatters\StackFormatter.cs" />
+    <Compile Include="Formatters\StaticNullableFormatter.cs" />
+    <Compile Include="Formatters\StringBuilderFormatter.cs" />
+    <Compile Include="Formatters\StringInterningFormatter.cs" />
+    <Compile Include="Formatters\ThreeDimensionalArrayFormatter.cs" />
+    <Compile Include="Formatters\TimeSpanFormatter.cs" />
+    <Compile Include="Formatters\TupleFormatter.2.cs" />
+    <Compile Include="Formatters\TupleFormatter.3.cs" />
+    <Compile Include="Formatters\TupleFormatter.4.cs" />
+    <Compile Include="Formatters\TupleFormatter.5.cs" />
+    <Compile Include="Formatters\TupleFormatter.6.cs" />
+    <Compile Include="Formatters\TupleFormatter.7.cs" />
+    <Compile Include="Formatters\TupleFormatter.8.cs" />
+    <Compile Include="Formatters\TupleFormatter.cs" />
+    <Compile Include="Formatters\TwoDimensionalArrayFormatter.cs" />
+    <Compile Include="Formatters\TypeFormatter.cs" />
+    <Compile Include="Formatters\TypelessFormatter.cs" />
+    <Compile Include="Formatters\UInt16ArrayFormatter.cs" />
+    <Compile Include="Formatters\UInt16Formatter.cs" />
+    <Compile Include="Formatters\UInt32ArrayFormatter.cs" />
+    <Compile Include="Formatters\UInt32Formatter.cs" />
+    <Compile Include="Formatters\UInt64ArrayFormatter.cs" />
+    <Compile Include="Formatters\UInt64Formatter.cs" />
+    <Compile Include="Formatters\UriFormatter.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.2.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.3.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.4.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.5.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.6.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.7.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.8.cs" />
+    <Compile Include="Formatters\ValueTupleFormatter.cs" />
+    <Compile Include="Formatters\VersionFormatter.cs" />
+    <Compile Include="IFormatterResolver.cs" />
+    <Compile Include="ImmutableCollection\ImmutableArrayFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableCollectionGetFormatterHelper.cs" />
+    <Compile Include="ImmutableCollection\ImmutableCollectionResolver.cs" />
+    <Compile Include="ImmutableCollection\ImmutableDictionaryFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableHashSetFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableListFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableQueueBuilder.cs" />
+    <Compile Include="ImmutableCollection\ImmutableQueueFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableSortedDictionaryFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableSortedSetFormatter.cs" />
+    <Compile Include="ImmutableCollection\ImmutableStackFormatter.cs" />
+    <Compile Include="ImmutableCollection\InterfaceImmutableDictionaryFormatter.cs" />
+    <Compile Include="ImmutableCollection\InterfaceImmutableListFormatter.cs" />
+    <Compile Include="ImmutableCollection\InterfaceImmutableQueueFormatter.cs" />
+    <Compile Include="ImmutableCollection\InterfaceImmutableSetFormatter.cs" />
+    <Compile Include="ImmutableCollection\InterfaceImmutableStackFormatter.cs" />
+    <Compile Include="ImmutableCollection\ReflectionExtensions.cs" />
+    <Compile Include="Internal\AnonymousDeserializeFunc.cs" />
+    <Compile Include="Internal\AnonymousSerializableFormatter.cs" />
+    <Compile Include="Internal\AnonymousSerializeFunc.cs" />
+    <Compile Include="Internal\ArgumentField.cs" />
+    <Compile Include="Internal\AsymmetricKeyHashTable.cs" />
+    <Compile Include="Internal\AutomataDictionary.cs" />
+    <Compile Include="Internal\AutomataKeyGen.cs" />
+    <Compile Include="Internal\BuiltinResolverGetFormatterHelper.cs" />
+    <Compile Include="Internal\ByteArrayStringHashTable.cs" />
+    <Compile Include="Internal\CodeGenHelpers.cs" />
+    <Compile Include="Internal\DateTimeConstants.cs" />
+    <Compile Include="Internal\DynamicAssembly.cs" />
+    <Compile Include="Internal\DynamicGenericResolverGetFormatterHelper.cs" />
+    <Compile Include="Internal\DynamicObjectTypeBuilder.cs" />
+    <Compile Include="Internal\ExpressionUtility.cs" />
+    <Compile Include="Internal\FarmHash.cs" />
+    <Compile Include="Internal\GuidBits.cs" />
+    <Compile Include="Internal\IAsymmetricEqualityComparer.cs" />
+    <Compile Include="Internal\ILGeneratorExtensions.cs" />
+    <Compile Include="Internal\InitAccessorInGenericClassNotSupportedException.cs" />
+    <Compile Include="Internal\MessagePackDynamicObjectResolverException.cs" />
+    <Compile Include="Internal\NativeDateTimeResolverGetFormatterHelper.cs" />
+    <Compile Include="Internal\ObjectSerializationInfo.cs" />
+    <Compile Include="Internal\ReflectionExtensions.cs" />
+    <Compile Include="Internal\ResolverUtilities.cs" />
+    <Compile Include="Internal\RuntimeTypeHandleEqualityComparer.cs" />
+    <Compile Include="Internal\StandardResolverHelper.cs" />
+    <Compile Include="Internal\StringArraySegmentByteAscymmetricEqualityComparer.cs" />
+    <Compile Include="Internal\ThreadsafeTypeKeyHashTable.cs" />
+    <Compile Include="Internal\UnsafeMemory.cs" />
+    <Compile Include="Internal\UnsafeMemory32.cs" />
+    <Compile Include="Internal\UnsafeMemory64.cs" />
+    <Compile Include="LZ4\LZ4Codec.cs" />
+    <Compile Include="MessagePackCode.cs" />
+    <Compile Include="MessagePackCompression.cs" />
+    <Compile Include="MessagePackCompressionExtensions.cs" />
+    <Compile Include="MessagePackRange.cs" />
+    <Compile Include="MessagePackReader.cs" />
+    <Compile Include="MessagePackSecurity.cs" />
+    <Compile Include="MessagePackSerializationException.cs" />
+    <Compile Include="MessagePackSerializer.cs" />
+    <Compile Include="MessagePackSerializerOptions.cs" />
+    <Compile Include="MessagePackStreamReader.cs" />
+    <Compile Include="MessagePackType.cs" />
+    <Compile Include="MessagePackWriter.cs" />
+    <Compile Include="Microsoft\CodeAnalysis\EmbeddedAttribute.cs" />
+    <Compile Include="MonoProtection.cs" />
+    <Compile Include="MonoProtectionDisposal.cs" />
+    <Compile Include="Nerdbank\Streams\Requires.cs" />
+    <Compile Include="Nerdbank\Streams\Sequence.cs" />
+    <Compile Include="Nerdbank\Streams\Verify.cs" />
+    <Compile Include="Nil.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReservedMessagePackExtensionTypeCode.cs" />
+    <Compile Include="Resolvers\AttributeFormatterResolver.cs" />
+    <Compile Include="Resolvers\BuiltinResolver.cs" />
+    <Compile Include="Resolvers\CachingFormatterResolver.cs" />
+    <Compile Include="Resolvers\CompositeResolver.cs" />
+    <Compile Include="Resolvers\ContractlessStandardResolver.cs" />
+    <Compile Include="Resolvers\ContractlessStandardResolverAllowPrivate.cs" />
+    <Compile Include="Resolvers\DynamicContractlessObjectResolver.cs" />
+    <Compile Include="Resolvers\DynamicContractlessObjectResolverAllowPrivate.cs" />
+    <Compile Include="Resolvers\DynamicEnumAsStringResolver.cs" />
+    <Compile Include="Resolvers\DynamicEnumResolver.cs" />
+    <Compile Include="Resolvers\DynamicGenericResolver.cs" />
+    <Compile Include="Resolvers\DynamicObjectResolver.cs" />
+    <Compile Include="Resolvers\DynamicObjectResolverAllowPrivate.cs" />
+    <Compile Include="Resolvers\DynamicUnionResolver.cs" />
+    <Compile Include="Resolvers\ExpandoObjectResolver.cs" />
+    <Compile Include="Resolvers\ForceSizePrimitiveObjectResolver.cs" />
+    <Compile Include="Resolvers\MessagePackDynamicUnionResolverException.cs" />
+    <Compile Include="Resolvers\NativeDateTimeResolver.cs" />
+    <Compile Include="Resolvers\NativeDecimalResolver.cs" />
+    <Compile Include="Resolvers\NativeGuidResolver.cs" />
+    <Compile Include="Resolvers\PrimitiveObjectResolver.cs" />
+    <Compile Include="Resolvers\StandardResolver.cs" />
+    <Compile Include="Resolvers\StandardResolverAllowPrivate.cs" />
+    <Compile Include="Resolvers\StaticCompositeResolver.cs" />
+    <Compile Include="Resolvers\TypelessContractlessStandardResolver.cs" />
+    <Compile Include="Resolvers\TypelessObjectResolver.cs" />
+    <Compile Include="SafeBitConverter.cs" />
+    <Compile Include="SequencePool.cs" />
+    <Compile Include="SequenceReader.cs" />
+    <Compile Include="SequenceReaderExtensions.cs" />
+    <Compile Include="StreamPolyfillExtensions.cs" />
+    <Compile Include="StringEncoding.cs" />
+    <Compile Include="System\HashCode.cs" />
+    <Compile Include="System\Numerics\BitOperations.cs" />
+    <Compile Include="System\Runtime\CompilerServices\IsByRefLikeAttribute.cs" />
+    <Compile Include="System\Runtime\CompilerServices\IsReadOnlyAttribute.cs" />
+    <Compile Include="System\Runtime\CompilerServices\IsUnmanagedAttribute.cs" />
+    <Compile Include="ThisAssembly.cs" />
+    <Compile Include="ThisLibraryExtensionTypeCodes.cs" />
+    <Compile Include="TinyJsonException.cs" />
+    <Compile Include="TinyJsonReader.cs" />
+    <Compile Include="TinyJsonToken.cs" />
+    <Compile Include="Utilities.cs" />
+    <Compile Include="ValueType.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

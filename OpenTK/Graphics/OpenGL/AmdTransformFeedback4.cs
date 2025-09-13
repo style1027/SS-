@@ -1,0 +1,11 @@
+﻿using System;
+
+namespace OpenTK.Graphics.OpenGL
+{
+	// Token: 0x020001E0 RID: 480
+	public enum AmdTransformFeedback4
+	{
+		// Token: 0x040025C2 RID: 9666
+		StreamRasterizationAmd = 37280
+	}
+}

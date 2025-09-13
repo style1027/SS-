@@ -1,0 +1,11 @@
+﻿using System;
+
+namespace OpenTK.Graphics.OpenGL
+{
+	// Token: 0x0200021A RID: 538
+	public enum ArbFramebufferSrgb
+	{
+		// Token: 0x04002782 RID: 10114
+		FramebufferSrgb = 36281
+	}
+}

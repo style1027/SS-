@@ -1,0 +1,29 @@
+﻿using System;
+
+namespace Hjg.Pngcs
+{
+	// Token: 0x0200001D RID: 29
+	internal enum FilterType
+	{
+		// Token: 0x040000B0 RID: 176
+		FILTER_NONE,
+		// Token: 0x040000B1 RID: 177
+		FILTER_SUB,
+		// Token: 0x040000B2 RID: 178
+		FILTER_UP,
+		// Token: 0x040000B3 RID: 179
+		FILTER_AVERAGE,
+		// Token: 0x040000B4 RID: 180
+		FILTER_PAETH,
+		// Token: 0x040000B5 RID: 181
+		FILTER_DEFAULT = -1,
+		// Token: 0x040000B6 RID: 182
+		FILTER_AGGRESSIVE = -2,
+		// Token: 0x040000B7 RID: 183
+		FILTER_VERYAGGRESSIVE = -3,
+		// Token: 0x040000B8 RID: 184
+		FILTER_CYCLIC = -50,
+		// Token: 0x040000B9 RID: 185
+		FILTER_UNKNOWN = -100
+	}
+}
